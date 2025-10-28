@@ -1,0 +1,30 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">放映厅</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.fangyingting==true}}"  placeholder="放映厅" model:value="{{fangyingting}}" />
+    </view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

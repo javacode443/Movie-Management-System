@@ -1,0 +1,82 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">影院名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yingyuanmingcheng==true}}"  placeholder="影院名称" model:value="{{yingyuanmingcheng}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">影院规模</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yingyuanguimo==true}}"  placeholder="影院规模" model:value="{{yingyuanguimo}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">放映厅数</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.fangyingtingshu==true}}"  placeholder="放映厅数" model:value="{{fangyingtingshu}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">地址</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.dizhi==true}}"  placeholder="地址" model:value="{{dizhi}}" />
+    </view>
+
+<view class="item-box"    bindtap="uploadtupian">
+    <view   class="item-label">图片</view>
+    <image  src="{{tupianPath}}" mode="aspectFill"  class="item-img"></image>
+</view>
+    <view class="item-box">
+        <view class="item-label">联系方式</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.lianxifangshi==true}}"  placeholder="联系方式" model:value="{{lianxifangshi}}" />
+    </view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

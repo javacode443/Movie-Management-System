@@ -1,0 +1,187 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">电影名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.dianyingmingcheng==true}}"  placeholder="电影名称" model:value="{{dianyingmingcheng}}" />
+    </view>
+
+<view class="item-box"    bindtap="uploadhaibao">
+    <view   class="item-label">海报</view>
+    <image  src="{{haibaoPath}}" mode="aspectFill"  class="item-img"></image>
+</view>
+<view class="item-box">
+    <view class="item-label" >电影分类</view>
+    <picker   class="down-item-picker"     bindchange="dianyingfenleiChange" value="{{dianyingfenleiIndex}}"  range="{{dianyingfenleiList}}">
+                <view class="down-item-picker-text">
+                    {{dianyingfenleiIndex||dianyingfenleiIndex==0?dianyingfenleiList[dianyingfenleiIndex]:"请选择电影分类"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box">
+        <view class="item-label">导演</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.daoyan==true}}"  placeholder="导演" model:value="{{daoyan}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">主演</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.zhuyan==true}}"  placeholder="主演" model:value="{{zhuyan}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">上映日期</view>
+        <picker   class="down-item-picker"    mode="date" value="{{shangyingriqi}}"  bindchange="shangyingriqiChange" >
+            <view class="down-item-picker-text">  {{shangyingriqi}}</view>
+        </picker>
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">片长</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.pianzhang==true}}"  placeholder="片长" model:value="{{pianzhang}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">评分</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.pingfen==true}}"  placeholder="评分" model:value="{{pingfen}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">电影预告</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.dianyingyugao==true}}"  placeholder="电影预告" model:value="{{dianyingyugao}}" />
+    </view>
+
+    <com-edit></com-edit>
+    <view class="item-box"  >
+        <view class="item-label">场次</view>
+        <view class="down-item-picker"  bindtap="onchangciTap">
+            <view class="down-item-picker-text">         {{changci}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showchangci}}" bind:dateHandler="changciTap"></com-date>
+<view class="item-box">
+    <view class="item-label" >放映厅</view>
+    <picker   class="down-item-picker"     bindchange="fangyingtingChange" value="{{fangyingtingIndex}}"  range="{{fangyingtingList}}">
+                <view class="down-item-picker-text">
+                    {{fangyingtingIndex||fangyingtingIndex==0?fangyingtingList[fangyingtingIndex]:"请选择放映厅"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box">
+        <view class="item-label">收藏数量</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.storeupnum==true}}"  placeholder="收藏数量" model:value="{{storeupnum}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">价格</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.price==true}}"  placeholder="价格" model:value="{{price}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">座位总数</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.number==true}}"  placeholder="座位总数" model:value="{{number}}" />
+    </view>
+
+<view class="item-box">
+    <view class="item-label" >影院名称</view>
+    <picker   class="down-item-picker"     bindchange="yingyuanmingchengChange" value="{{yingyuanmingchengIndex}}"  range="{{yingyuanmingchengList}}">
+                <view class="down-item-picker-text">
+                    {{yingyuanmingchengIndex||yingyuanmingchengIndex==0?yingyuanmingchengList[yingyuanmingchengIndex]:"请选择影院名称"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box">
+        <!-- 随 -->
+
+        <view class="item-label">地址</view>
+        <input  class="item-input" type="text"   placeholder="地址" model:value="{{dizhi}}" />
+    </view>
+    <view class="item-box">
+        <!-- 随 -->
+
+        <view class="item-label">联系方式</view>
+        <input  class="item-input" type="text"   placeholder="联系方式" model:value="{{lianxifangshi}}" />
+    </view>
+<view class="item-box"  >
+    <view class="item-label">已选座位[用,号隔开]</view>
+
+    <textarea model:value="{{selected}}" placeholder="已选座位[用,号隔开]"     data-info="{{selected}}" maxlength="300" id="selected"></textarea>
+</view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

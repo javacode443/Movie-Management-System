@@ -1,0 +1,249 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+
+<swiper indicator-dots="{{true}}" autoplay="{{true}}" interval="{{5000}}" class="swiper" vertical="{{false}}" interval="{{5000}}" duration="{{500}}"  indicator-color='#ffffff'   indicator-active-color="#ff746d"   autoplay="{{true}}"  circular="{{true}}">
+<swiper-item class="swiper-item"  wx:for="{{picture}}"   wx:key="{{index}}">
+    <image src="{{baseURL+item}}" mode="aspectFit"   class="swiper-img"></image>
+    <view   wx:if="$conf.menu.flag"  class="swiper-title">{{item.title}}</view>
+</swiper-item>
+</swiper>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<view class="detail-box">
+
+<view class="price-box">
+    <view class="price-price-box">
+        <text class="yuan">￥</text>
+        <text class="price-num">{{detailList.price}}</text>
+    </view>
+    <view  wx:if="{{islike}}" class="iconfont icon-likefill2  storeUp"  bind:tap="cancelLikeTap"></view>
+    <view wx:else="" class="iconfont   icon-likeline1 cancel-storeUp"   bind:tap="likeTap"></view>
+</view>
+
+<view class="detail-item-box" >
+<view class="detail-item-label">电影名称：</view>
+<view class="detail-item-text">{{detailList.dianyingmingcheng}}</view>
+</view>
+<view class="detail-detail-img-box">
+<view class="detail-item-label">海报：</view>
+<image class="detail-detail-img-img" wx:if="detailList.haibao"  src="{{baseURL+picture[0]}}"></image>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">电影分类：</view>
+<view class="detail-item-text">{{detailList.dianyingfenlei}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">导演：</view>
+<view class="detail-item-text">{{detailList.daoyan}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">主演：</view>
+<view class="detail-item-text">{{detailList.zhuyan}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">上映日期：</view>
+<view class="detail-item-text">{{detailList.shangyingriqi}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">片长：</view>
+<view class="detail-item-text">{{detailList.pianzhang}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">评分：</view>
+<view class="detail-item-text">{{detailList.pingfen}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">场次：</view>
+<view class="detail-item-text">{{detailList.addtime}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">放映厅：</view>
+<view class="detail-item-text">{{detailList.fangyingting}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">收藏数量：</view>
+<view class="detail-item-text">{{detailList.storeupnum}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">最近点击时间：</view>
+<view class="detail-item-text">{{detailList.addtime}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">价格：</view>
+<view class="detail-item-text">{{detailList.price}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">座位总数：</view>
+<view class="detail-item-text">{{detailList.number}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">点击次数：</view>
+<view class="detail-item-text">{{detailList.clicknum}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">影院名称：</view>
+<view class="detail-item-text">{{detailList.yingyuanmingcheng}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">地址：</view>
+<view class="detail-item-text">{{detailList.dizhi}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">联系方式：</view>
+<view class="detail-item-text">{{detailList.lianxifangshi}}</view>
+</view>
+
+
+
+
+<view class="selectSeat" style="display: flex; flex-wrap: wrap; width: 100%;">
+<view style="width: 30%; height: 150rpx; margin: 10rpx; display: flex; justify-content: center; align-items: center;flex-direction: column;" wx:for="{{seatList}}" wx:key="key" data-index="{{index}}" data-selected="{{item.selected}}" bindtap="toggleSeat">
+<image wx:if="{{item.selected}}" data-index="{{index}}" bind:tap="selectTap" src="../../static/select.png" class="seat-icon" />
+<image data-index="{{index}}" bind:tap="selectTap" wx:else src="../../static/unselect.png" class="seat-icon" />
+<text>{{item.name}}</text>
+</view>
+</view>
+
+<view wx:if="{{!thumbsupnumShow  && !crazilynumShow}}" style="width: 100%;display: flex; justify-content: space-between;">
+<view   class="detail-zan-box">
+<view  class="detail-zan-lable">赞：</view>
+<view class="detail-zan-content-box">
+    <view class="detail-zan-content-num">{{detailList.thumbsupnum}}</view>
+    <view  class="iconfont icon-thumb-up-line2  detail-zan-content-icon"    bind:tap="thumbsupnumTap"></view>
+</view>
+</view>
+<view class="detail-cai-box"   wx:if="{{!thumbsupnumShow  && !crazilynumShow}}">
+<view  class="detail-cai-lable">踩：</view>
+<view class="detail-cai-content-box">
+    <view class="detail-cai-content-num">{{detailList.crazilynum}}</view>
+    <view  class="detail-cai-content-icon"    class="iconfont icon-thumb-down-line2"  bind:tap="crazilynumTap"></view>
+</view>
+</view>
+
+</view>
+<view wx:else style="width: 100%">
+<view class="detail-zan-box" wx:if="{{thumbsupnumShow}}">
+<view class="detail-zan-lable">已赞：</view>
+<view class="detail-zan-content-box">
+    <view class="detail-zan-content-num">{{detailList.thumbsupnum}}</view>
+    <view  class="detail-zan-content-icon"  class="iconfont icon-thumb-up-fill3"  bind:tap="canceThumbsupnumTap"></view>
+</view>
+</view>
+
+<view class="detail-cai-box"  wx:if="{{crazilynumShow}}">
+<view class="detail-cai-lable" >已踩：</view>
+<view  class="detail-cai-content-box">
+    <view  class="detail-cai-content-num">{{detailList.crazilynum}}</view>
+    <view  class="detail-cai-content-icon"    class="iconfont  icon-thumb-down-fill2" bind:tap="cancelCrazilynumTap"></view>
+</view>
+</view>
+</view>
+
+
+
+<view class="video-box">
+<video  class="video-default" id="myVideo" :src="{{baseURL+detailList.dianyingyugao}}" controls></video>
+</view>
+
+
+
+
+
+<view class="textarea-box">
+<view class="textarea-label">电影简介</view>
+<view class="textarea-text">
+    <rich-text nodes="{{detailList.dianyingjianjie}}"></rich-text>
+</view>
+</view>
+
+
+<view class="commment-box">
+<view class="commment-header">
+<view class="commment-title">评论</view>
+<view class="comment-add-box" bind:tap="addCommentap">
+            <view class="comment-add-icon" class="iconfont icon-xinzeng5"></view>
+    <view class="comment-add-text">添加评论</view>
+</view>
+</view>
+<view class="commment-item" wx:for="{{commmentList}}" wx:key="index">
+<view class="comment-item-user">
+    <image class="item-avatar" src="{{baseURL+item.avatarurl}}" mode="aspectFit" />
+    <view class="item-nickname">{{item.nickname}}</view>
+</view>
+<view :style='{"margin":"8rpx 0 8rpx 0","lineHeight":"48rpx","fontSize":"28rpx","color":"#666666","textIndent":"2em"}' class="text-gray text-content text-df">
+    </view>
+<view class="commment-item-box">
+    <rich-text nodes="{{item.content}}" />
+</view>
+<view class="commment-time">{{item.addtime}}</view>
+</view>
+</view>
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+
+<view         class="addCart"  bind:tap="onBuyTap">立即购买</view>
+<button   class="reserve"  bind:tap="orderTap">预订</button>
+
+
+
+
+</view>
+
+</view>
+</view>
